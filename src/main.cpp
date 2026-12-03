@@ -105,14 +105,12 @@ public:
 class $modify(ZoomPauseLayer, PauseLayer) {
     void customSetup() {
         PauseLayer::customSetup();
-        if (auto pl = PlayLayer::get()) {
-            if (pl->m_objectLayer) {
-                if (auto anim = ZoomAnimator::create(pl->m_objectLayer)) {
-                    this->addChild(anim);
-                }
+             if (auto pl = PlayLayer::get()) {
+          if (auto anim = ZoomAnimator::create(pl)) {
+                this->addChild(anim);
             }
         }
-    }
+}
 };
 
 class $modify(ZoomMouseDispatcher, CCMouseDispatcher) {
