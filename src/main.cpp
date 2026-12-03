@@ -86,7 +86,7 @@ public:
         return nullptr;
     }
 
-    void step(bool zoomIn) {
+        void step(bool zoomIn) {
         if (!m_layer || !m_layer->getParent()) return;
         constexpr float F = 1.08f; // small step per wheel tick
         float f = zoomIn ? F : 1.f / F;
@@ -95,17 +95,27 @@ public:
         CCPoint c = m_layer->getParent()->convertToNodeSpace(getMousePos());
 
         float newScale = m_tgtScale * f;
-        if (newScale <= m_baseScale) {
-            // fully zoomed out: glide back to the original view
+        if (newScale <= m_baseScale * 1.0005f) {
+            // fully zoomed out: exactly the original view
             m_tgtScale = m_baseScale;
             m_tgtPivot = m_basePivot;
             return;
         }
         m_tgtScale = newScale;
-        m_tgtPivot = ccp(
+
+        // zoom around the cursor, same for zooming in and out
+        CCPoint q = ccp(
             c.x + (m_tgtPivot.x - c.x) * f,
             c.y + (m_tgtPivot.y - c.y) * f
         );
+
+        // keep the zoomed view covering the whole screen, so zooming out never
+        // shows empty edges and lands exactly on the original view at 1x
+        float z = newScale / m_baseScale;
+        auto win = CCDirector::get()->getWinSize();
+        q.x = std::clamp(q.x, z * m_basePivot.x + win.width * (1.f - z), z * m_basePivot.x);
+        q.y = std::clamp(q.y, z * m_basePivot.y + win.height * (1.f - z), z * m_basePivot.y);
+        m_tgtPivot = q;
     }
 };
 
