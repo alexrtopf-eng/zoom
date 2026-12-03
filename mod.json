@@ -1,0 +1,22 @@
+{
+	"geode": "4.6.0",
+	"gd": {
+		"win": "2.2074",
+		"android": "2.2074",
+		"mac": "2.2074",
+		"ios": "2.2074"
+	},
+	"version": "v1.0.0",
+	"id": "yourname.pause-zoom",
+	"name": "Pause Zoom",
+	"developer": "yourname",
+	"description": "Scroll your mouse wheel while paused in a level to smoothly zoom in around your cursor. The pause menu hides while zoomed and returns when you zoom fully back out.",
+	"settings": {
+		"invert-scroll": {
+			"type": "bool",
+			"name": "Invert scroll",
+			"description": "Flip the scroll direction (wheel up zooms out instead of in).",
+			"default": false
+		}
+	}
+}
